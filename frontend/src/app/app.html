@@ -1,0 +1,14 @@
+<header class="topbar">
+  <span class="brand">📚 Books App</span>
+
+  @if (auth.isLoggedIn()) {
+    <div class="user">
+      <span>{{ auth.getUsername() }} ({{ auth.getRole() }})</span>
+      <button class="btn btn-sm" (click)="logout()">Logout</button>
+    </div>
+  }
+</header>
+
+<main class="container">
+  <router-outlet />
+</main>

@@ -1,0 +1,42 @@
+<div class="page-header">
+  <h1>{{ id == 0 ? 'Tambah Buku' : 'Edit Buku' }}</h1>
+  <a class="btn" routerLink="/books">Kembali</a>
+</div>
+
+<div class="card form-card">
+  @if (errors.length > 0) {
+    <div class="alert alert-error">
+      <ul>
+        @for (e of errors; track $index) {
+          <li>{{ e }}</li>
+        }
+      </ul>
+    </div>
+  }
+
+  <form (ngSubmit)="save()">
+    <label class="field">
+      <span>Judul</span>
+      <input type="text" name="title" [(ngModel)]="title" />
+    </label>
+
+    <label class="field">
+      <span>Penulis</span>
+      <input type="text" name="author" [(ngModel)]="author" />
+    </label>
+
+    <label class="field">
+      <span>ISBN (10 atau 13 digit)</span>
+      <input type="text" name="isbn" [(ngModel)]="isbn" />
+    </label>
+
+    <label class="field">
+      <span>Tahun</span>
+      <input type="number" name="year" [(ngModel)]="year" />
+    </label>
+
+    <button class="btn btn-primary" type="submit" [disabled]="saving">
+      {{ saving ? 'Menyimpan...' : 'Simpan' }}
+    </button>
+  </form>
+</div>

@@ -1,0 +1,24 @@
+<div class="card auth-card">
+  <h1>Login</h1>
+  <p class="muted">Masuk untuk mengelola data buku.</p>
+
+  @if (errorMessage) {
+    <div class="alert alert-error">{{ errorMessage }}</div>
+  }
+
+  <form (ngSubmit)="login()">
+    <label class="field">
+      <span>Username</span>
+      <input type="text" name="username" [(ngModel)]="username" />
+    </label>
+
+    <label class="field">
+      <span>Password</span>
+      <input type="password" name="password" [(ngModel)]="password" />
+    </label>
+
+    <button class="btn btn-primary btn-block" type="submit" [disabled]="loading">
+      {{ loading ? 'Loading...' : 'Login' }}
+    </button>
+  </form>
+</div>

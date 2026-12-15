@@ -1,0 +1,56 @@
+<div class="page-header">
+  <h1>Daftar Buku</h1>
+  @if (isAdmin) {
+    <a class="btn btn-primary" routerLink="/books/add">+ Tambah Buku</a>
+  }
+</div>
+
+@if (!isAdmin) {
+  <div class="alert alert-info">Kamu login sebagai User, jadi hanya bisa melihat data.</div>
+}
+
+<div class="card">
+  @if (loading) {
+    <p>Loading...</p>
+  }
+
+  @if (errorMessage) {
+    <div class="alert alert-error">{{ errorMessage }}</div>
+  }
+
+  <table class="table">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Judul</th>
+        <th>Penulis</th>
+        <th>ISBN</th>
+        <th>Tahun</th>
+        @if (isAdmin) {
+          <th>Aksi</th>
+        }
+      </tr>
+    </thead>
+    <tbody>
+      @for (book of books; track book.id) {
+        <tr>
+          <td>{{ book.id }}</td>
+          <td>{{ book.title }}</td>
+          <td>{{ book.author }}</td>
+          <td>{{ book.isbn }}</td>
+          <td>{{ book.year }}</td>
+          @if (isAdmin) {
+            <td>
+              <a class="btn btn-sm" [routerLink]="['/books/edit', book.id]">Edit</a>
+              <button class="btn btn-sm btn-danger" (click)="deleteBook(book)">Hapus</button>
+            </td>
+          }
+        </tr>
+      }
+    </tbody>
+  </table>
+
+  @if (!loading && books.length == 0) {
+    <p class="muted">Belum ada data buku.</p>
+  }
+</div>
